@@ -1,5 +1,29 @@
+
 let products = [];
 
+/* =========================
+   🔓 NOTIFICACIONES (PERMISO UNA SOLA VEZ)
+========================= */
+if ("Notification" in window) {
+  if (Notification.permission !== "granted") {
+    Notification.requestPermission();
+  }
+}
+
+/* =========================
+   🔔 FUNCIÓN NOTIFICACIÓN
+========================= */
+function notify(message) {
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification("📦 Inventario Pro", {
+      body: message
+    });
+  }
+}
+
+/* =========================
+   ➕ AGREGAR PRODUCTO
+========================= */
 function addProduct() {
   const product = {
     id: Date.now(),
@@ -14,13 +38,24 @@ function addProduct() {
 
   products.push(product);
   render();
+
+  notify("Producto agregado: " + product.name);
 }
 
+/* =========================
+   ❌ ELIMINAR PRODUCTO
+========================= */
 function deleteProduct(index) {
+  const name = products[index].name;
   products.splice(index, 1);
   render();
+
+  notify("Producto eliminado: " + name);
 }
 
+/* =========================
+   📦 RENDER LISTA
+========================= */
 function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
@@ -37,20 +72,21 @@ function render() {
       <p>💰 Compra: $${p.buy}</p>
       <p>💵 Venta: $${p.sell}</p>
       <p>📊 Stock: ${p.stock}</p>
+
       <button onclick="deleteProduct(${i})">❌ Eliminar</button>
     `;
 
     const qr = document.createElement("div");
 
-    // 🔥 QR CON DATOS REALES DEL PRODUCTO
+    /* 🔳 QR con datos reales */
     const dataQR = JSON.stringify({
       name: p.name,
       line: p.line,
+      desc: p.desc,
       brand: p.brand,
       buy: p.buy,
       sell: p.sell,
-      stock: p.stock,
-      desc: p.desc
+      stock: p.stock
     });
 
     QRCode.toCanvas(dataQR, function (err, canvas) {
@@ -62,12 +98,16 @@ function render() {
   });
 }
 
-// 🌙 modo nocturno
+/* =========================
+   🌙 MODO NOCTURNO
+========================= */
 function toggleDark() {
   document.body.classList.toggle("dark");
 }
 
-// 📤 exportar CSV
+/* =========================
+   📤 EXPORTAR CSV
+========================= */
 function exportToCSV() {
   let csv = "Linea,Nombre,Descripcion,Marca,Compra,Venta,Stock\n";
 
@@ -82,4 +122,11 @@ function exportToCSV() {
   a.href = url;
   a.download = "inventario.csv";
   a.click();
+}
+
+/* =========================
+   📲 PWA SERVICE WORKER
+========================= */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
 }

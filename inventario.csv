@@ -1,6 +1,6 @@
 Linea,Nombre,Descripcion,Marca,Compra,Venta,Stock
-Lacteos,Leche,Media calidad,Mileche,20,25,50
-Bebidas,Refresco,Normal,Pepsi,20,26,100
-Bebidas,Jugo,Normal,Jumex,15,22,30
-Bebidas,Agua,Premium,Bonafont,10,15,40
-Bebidas,Energizantes,Premium,Red bull,35,45,10
+Lacteos,Leche,Media,Nutri,20,25,50
+Bebidas,Refresco,Normal,Pepsi,15,18,50
+Bebidas,Jugo,Normal,Jumex,18,25,50
+Bebidas,Agua,Normal,Bonafont,10,15,100
+Bebidas,Energizante,Premium,Red bull,30,40,25

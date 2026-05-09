@@ -1,35 +1,69 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
+
   <title>Inventario Pro QR</title>
+
+  <!-- 📲 PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 🎨 icono -->
+  <link rel="icon" href="icon.png">
+
+  <!-- 📱 móvil responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 🌈 color app -->
+  <meta name="theme-color" content="#4CAF50">
+
+  <!-- 🎨 estilos -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h1>📦 Inventario Pro</h1>
+  <h1>📦 Inventario Pro</h1>
 
-<button onclick="toggleDark()">🌙 Modo Nocturno</button>
-<button onclick="exportToCSV()">📤 Exportar CSV</button>
+  <!-- 🔘 controles -->
+  <button onclick="toggleDark()">🌙 Modo Nocturno</button>
+  <button onclick="exportToCSV()">📤 Exportar CSV</button>
 
-<hr>
+  <hr>
 
-<input id="line" placeholder="Línea de producto">
-<input id="name" placeholder="Nombre">
-<input id="desc" placeholder="Descripción">
-<input id="brand" placeholder="Marca">
-<input id="buy" placeholder="Precio compra">
-<input id="sell" placeholder="Precio venta">
-<input id="stock" placeholder="Existencia">
+  <!-- 🧾 inputs -->
+  <input id="line" placeholder="Línea de producto">
+  <input id="name" placeholder="Nombre">
+  <input id="desc" placeholder="Descripción">
+  <input id="brand" placeholder="Marca">
+  <input id="buy" placeholder="Precio compra">
+  <input id="sell" placeholder="Precio venta">
+  <input id="stock" placeholder="Existencia">
 
-<button onclick="addProduct()">➕ Agregar</button>
+  <button onclick="addProduct()">➕ Agregar</button>
 
-<hr>
+  <hr>
 
-<div id="list"></div>
+  <!-- 📦 lista -->
+  <div id="list"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
-<script src="script.js"></script>
+  <!-- 🔳 QR library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+  <!-- ⚙️ lógica -->
+  <script src="script.js"></script>
+
+  <!-- 📲 activar PWA -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+
+    // 🔔 permiso notificaciones
+    Notification.requestPermission();
+  </script>
 
 </body>
+
 </html>
