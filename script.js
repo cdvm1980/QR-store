@@ -1,61 +1,44 @@
 
 let products = [];
 
-/* =========================
-   🔓 NOTIFICACIONES (PERMISO UNA SOLA VEZ)
-========================= */
-if ("Notification" in window) {
-  if (Notification.permission !== "granted") {
-    Notification.requestPermission();
+/* 🔔 notificaciones */
+if ("Notification" in window && Notification.permission !== "granted") {
+  Notification.requestPermission();
+}
+
+function notify(msg) {
+  if (Notification.permission === "granted") {
+    new Notification("📦 Inventario", { body: msg });
   }
 }
 
-/* =========================
-   🔔 FUNCIÓN NOTIFICACIÓN
-========================= */
-function notify(message) {
-  if ("Notification" in window && Notification.permission === "granted") {
-    new Notification("📦 Inventario Pro", {
-      body: message
-    });
-  }
-}
-
-/* =========================
-   ➕ AGREGAR PRODUCTO
-========================= */
+/* ➕ agregar */
 function addProduct() {
-  const product = {
+  const p = {
     id: Date.now(),
-    line: document.getElementById("line").value,
-    name: document.getElementById("name").value,
-    desc: document.getElementById("desc").value,
-    brand: document.getElementById("brand").value,
-    buy: document.getElementById("buy").value,
-    sell: document.getElementById("sell").value,
-    stock: document.getElementById("stock").value
+    line: line.value,
+    name: name.value,
+    desc: desc.value,
+    brand: brand.value,
+    buy: buy.value,
+    sell: sell.value,
+    stock: stock.value
   };
 
-  products.push(product);
+  products.push(p);
   render();
 
-  notify("Producto agregado: " + product.name);
+  notify("Agregado: " + p.name);
 }
 
-/* =========================
-   ❌ ELIMINAR PRODUCTO
-========================= */
-function deleteProduct(index) {
-  const name = products[index].name;
-  products.splice(index, 1);
+/* ❌ eliminar */
+function deleteProduct(i) {
+  notify("Eliminado: " + products[i].name);
+  products.splice(i, 1);
   render();
-
-  notify("Producto eliminado: " + name);
 }
 
-/* =========================
-   📦 RENDER LISTA
-========================= */
+/* 📦 render */
 function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
@@ -66,30 +49,19 @@ function render() {
 
     div.innerHTML = `
       <h3>${p.name}</h3>
-      <p>📦 Línea: ${p.line}</p>
-      <p>📝 ${p.desc}</p>
-      <p>🏷️ Marca: ${p.brand}</p>
-      <p>💰 Compra: $${p.buy}</p>
-      <p>💵 Venta: $${p.sell}</p>
-      <p>📊 Stock: ${p.stock}</p>
-
-      <button onclick="deleteProduct(${i})">❌ Eliminar</button>
+      <p>${p.line}</p>
+      <p>${p.desc}</p>
+      <p>${p.brand}</p>
+      <p>$${p.sell}</p>
+      <p>Stock: ${p.stock}</p>
+      <button onclick="deleteProduct(${i})">❌</button>
     `;
 
     const qr = document.createElement("div");
 
-    /* 🔳 QR con datos reales */
-    const dataQR = JSON.stringify({
-      name: p.name,
-      line: p.line,
-      desc: p.desc,
-      brand: p.brand,
-      buy: p.buy,
-      sell: p.sell,
-      stock: p.stock
-    });
+    const data = JSON.stringify(p);
 
-    QRCode.toCanvas(dataQR, function (err, canvas) {
+    QRCode.toCanvas(data, function (err, canvas) {
       qr.appendChild(canvas);
     });
 
@@ -98,18 +70,14 @@ function render() {
   });
 }
 
-/* =========================
-   🌙 MODO NOCTURNO
-========================= */
+/* 🌙 modo oscuro */
 function toggleDark() {
   document.body.classList.toggle("dark");
 }
 
-/* =========================
-   📤 EXPORTAR CSV
-========================= */
+/* 📤 CSV */
 function exportToCSV() {
-  let csv = "Linea,Nombre,Descripcion,Marca,Compra,Venta,Stock\n";
+  let csv = "Linea,Nombre,Desc,Marca,Compra,Venta,Stock\n";
 
   products.forEach(p => {
     csv += `${p.line},${p.name},${p.desc},${p.brand},${p.buy},${p.sell},${p.stock}\n`;
@@ -124,9 +92,7 @@ function exportToCSV() {
   a.click();
 }
 
-/* =========================
-   📲 PWA SERVICE WORKER
-========================= */
+/* 📲 PWA */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
 }

@@ -6,17 +6,13 @@
 
   <title>Inventario Pro QR</title>
 
-  <!-- 📱 Responsive -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- 🌈 Tema de la app -->
   <meta name="theme-color" content="#4CAF50">
 
   <!-- 📲 PWA -->
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.png">
 
-  <!-- 🎨 CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -24,41 +20,34 @@
 
   <h1>📦 Inventario Pro QR</h1>
 
-  <!-- 🔘 Botones -->
   <button onclick="toggleDark()">🌙 Modo Nocturno</button>
   <button onclick="exportToCSV()">📤 Exportar CSV</button>
 
   <hr>
 
-  <!-- 🧾 Inputs -->
-  <input id="line" placeholder="Línea de producto">
+  <input id="line" placeholder="Línea">
   <input id="name" placeholder="Nombre">
   <input id="desc" placeholder="Descripción">
   <input id="brand" placeholder="Marca">
-  <input id="buy" placeholder="Precio compra">
-  <input id="sell" placeholder="Precio venta">
-  <input id="stock" placeholder="Existencia">
+  <input id="buy" placeholder="Compra">
+  <input id="sell" placeholder="Venta">
+  <input id="stock" placeholder="Stock">
 
-  <button onclick="addProduct()">➕ Agregar Producto</button>
+  <button onclick="addProduct()">➕ Agregar</button>
 
   <hr>
 
-  <!-- 📦 Lista -->
   <div id="list"></div>
 
-  <!-- 🔳 QR library -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
-
-  <!-- ⚙️ Script principal -->
   <script src="script.js"></script>
 
-  <!-- 📲 SERVICE WORKER (PWA) -->
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js");
     }
   </script>
-  
+
 </body>
 
 </html>

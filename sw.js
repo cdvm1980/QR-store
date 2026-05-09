@@ -1,13 +1,7 @@
-// 🔥 Service Worker básico funcional
-self.addEventListener("install", event => {
-  console.log("SW instalado");
+self.addEventListener("install", e => {
   self.skipWaiting();
 });
 
-self.addEventListener("activate", event => {
-  console.log("SW activo");
-});
-
-self.addEventListener("fetch", event => {
-  event.respondWith(fetch(event.request));
+self.addEventListener("fetch", e => {
+  e.respondWith(fetch(e.request));
 });

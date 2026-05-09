@@ -1,72 +1,41 @@
 body {
   font-family: Arial;
-  background: #f4f4f4;
   margin: 0;
-  padding: 0;
+  background: #f4f4f4;
+  text-align: center;
 }
 
-/* 🌙 modo nocturno */
+/* 🌙 modo oscuro */
 .dark {
   background: #121212;
   color: white;
 }
 
-/* 📦 inputs centrados pero sin limitar layout */
 input {
   display: block;
+  width: 90%;
   margin: 5px auto;
   padding: 10px;
-  width: 90%;
-  max-width: 500px;
   box-sizing: border-box;
 }
 
 button {
+  width: 90%;
+  margin: 5px auto;
   padding: 10px;
-  margin: 5px;
   background: green;
   color: white;
   border: none;
-  cursor: pointer;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
-/* 📊 CONTENEDOR FULL ANCHO */
-#list {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-/* 📦 PRODUCTO FULL WIDTH REAL (tipo fila de sistema) */
 .product {
-  width: 100vw;              /* 👈 CLAVE: toda la pantalla */
-  margin: 0;
-  padding: 15px;
-  box-sizing: border-box;
-
   background: white;
-  border-bottom: 1px solid #ddd;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 15px;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
 }
 
-/* 🌙 modo oscuro */
 .dark .product {
   background: #1e1e1e;
-  border-bottom: 1px solid #333;
-}
-
-/* 🧾 texto ocupa columna izquierda */
-.product > div:first-child {
-  flex: 1;
-}
-
-/* 🔳 QR a la derecha */
-.product canvas {
-  width: 120px !important;
-  height: 120px !important;
 }
