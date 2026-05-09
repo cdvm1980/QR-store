@@ -2,6 +2,12 @@ body {
   font-family: Arial;
   background: #f4f4f4;
   text-align: center;
+  transition: 0.3s;
+}
+
+.dark {
+  background: #121212;
+  color: white;
 }
 
 input {
@@ -13,6 +19,7 @@ input {
 
 button {
   padding: 10px;
+  margin: 5px;
   background: green;
   color: white;
   border: none;
@@ -25,5 +32,8 @@ button {
   padding: 10px;
   width: 320px;
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dark .product {
+  background: #1e1e1e;
 }

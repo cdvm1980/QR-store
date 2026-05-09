@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -8,6 +8,11 @@
 <body>
 
 <h1>📦 Inventario Pro</h1>
+
+<button onclick="toggleDark()">🌙 Modo Nocturno</button>
+<button onclick="exportToCSV()">📤 Exportar CSV</button>
+
+<hr>
 
 <input id="line" placeholder="Línea de producto">
 <input id="name" placeholder="Nombre">
@@ -19,6 +24,15 @@
 
 <button onclick="addProduct()">➕ Agregar</button>
 
+<hr>
+
+<div id="list"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
 <hr>
 
 <div id="list"></div>

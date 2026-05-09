@@ -36,9 +36,8 @@ function render() {
       <p>🏷️ Marca: ${p.brand}</p>
       <p>💰 Compra: $${p.buy}</p>
       <p>💵 Venta: $${p.sell}</p>
-      <p>📊 Existencia: ${p.stock}</p>
-
-      <button onclick="deleteProduct(${i})">❌ Quitar</button>
+      <p>📊 Stock: ${p.stock}</p>
+      <button onclick="deleteProduct(${i})">❌ Eliminar</button>
     `;
 
     const qr = document.createElement("div");
@@ -50,4 +49,26 @@ function render() {
     div.appendChild(qr);
     list.appendChild(div);
   });
+}
+
+// 🌙 Modo nocturno
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+// 📤 Exportar CSV
+function exportToCSV() {
+  let csv = "Linea,Nombre,Descripcion,Marca,Compra,Venta,Stock\n";
+
+  products.forEach(p => {
+    csv += `${p.line},${p.name},${p.desc},${p.brand},${p.buy},${p.sell},${p.stock}\n`;
+  });
+
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "inventario.csv";
+  a.click();
 }
