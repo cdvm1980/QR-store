@@ -42,7 +42,18 @@ function render() {
 
     const qr = document.createElement("div");
 
-    QRCode.toCanvas(p.id.toString(), function (err, canvas) {
+    // 🔥 QR CON DATOS REALES DEL PRODUCTO
+    const dataQR = JSON.stringify({
+      name: p.name,
+      line: p.line,
+      brand: p.brand,
+      buy: p.buy,
+      sell: p.sell,
+      stock: p.stock,
+      desc: p.desc
+    });
+
+    QRCode.toCanvas(dataQR, function (err, canvas) {
       qr.appendChild(canvas);
     });
 
@@ -51,12 +62,12 @@ function render() {
   });
 }
 
-// 🌙 Modo nocturno
+// 🌙 modo nocturno
 function toggleDark() {
   document.body.classList.toggle("dark");
 }
 
-// 📤 Exportar CSV
+// 📤 exportar CSV
 function exportToCSV() {
   let csv = "Linea,Nombre,Descripcion,Marca,Compra,Venta,Stock\n";
 
