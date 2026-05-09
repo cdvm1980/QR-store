@@ -1,21 +1,23 @@
 body {
   font-family: Arial;
   background: #f4f4f4;
-  text-align: center;
   margin: 0;
+  padding: 0;
 }
 
+/* 🌙 modo nocturno */
 .dark {
   background: #121212;
   color: white;
 }
 
+/* 📦 inputs centrados pero sin limitar layout */
 input {
   display: block;
   margin: 5px auto;
   padding: 10px;
   width: 90%;
-  max-width: 400px;
+  max-width: 500px;
   box-sizing: border-box;
 }
 
@@ -29,21 +31,42 @@ button {
   border-radius: 5px;
 }
 
+/* 📊 CONTENEDOR FULL ANCHO */
 #list {
   width: 100%;
-  padding: 10px;
-  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+/* 📦 PRODUCTO FULL WIDTH REAL (tipo fila de sistema) */
 .product {
-  background: white;
-  margin: 10px 0;
+  width: 100vw;              /* 👈 CLAVE: toda la pantalla */
+  margin: 0;
   padding: 15px;
-  width: 100%;
   box-sizing: border-box;
-  border-radius: 10px;
+
+  background: white;
+  border-bottom: 1px solid #ddd;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
 }
 
+/* 🌙 modo oscuro */
 .dark .product {
   background: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+/* 🧾 texto ocupa columna izquierda */
+.product > div:first-child {
+  flex: 1;
+}
+
+/* 🔳 QR a la derecha */
+.product canvas {
+  width: 120px !important;
+  height: 120px !important;
 }
